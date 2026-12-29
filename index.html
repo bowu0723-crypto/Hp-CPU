@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>哈利波特魔法學院警大分部｜龜山大岡魔法分校</title>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#fdf8ee',
+            'parchment-dark': '#f4ead5',
+            burgundy: '#5c1e28',
+            'burgundy-light': '#7a2c38',
+            gold: '#d4a03a',
+            'gold-light': '#f0c869',
+            sage: '#2f4f3e',
+            'sage-light': '#426b55',
+            ink: '#3a2e2a',
+            'ink-soft': '#6b5a52',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 基礎溫暖羊皮紙紋理感背景 */
+    body {
+      background-color: #fdf8ee;
+      color: #3a2e2a;
+      background-image: radial-gradient(rgba(212, 160, 58, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* 螢火蟲與魔法星塵動畫 */
+    @keyframes floatSparkle {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px) scale(0.9);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translateY(-22px) translateX(10px) scale(1.2);
+        opacity: 0.9;
+      }
+    }
+    .sparkle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fff6d6 0%, #f0c869 50%, rgba(212, 160, 58, 0) 100%);
+      pointer-events: none;
+      animation: floatSparkle var(--duration, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* 分類帽搖晃思考動畫 */
+    @keyframes hatWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-10deg) scale(1.05); }
+      40% { transform: rotate(10deg) scale(1.05); }
+      60% { transform: rotate(-6deg) scale(1.02); }
+      80% { transform: rotate(6deg) scale(1.02); }
+    }
+    .animate-hat {
+      animation: hatWobble 1.2s ease-in-out infinite;
+    }
+
+    /* 柔和浮現動畫 */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.45s ease-out forwards;
+    }
+
+    /* 地圖圖釘脈衝效果 */
+    @keyframes pinPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(212, 160, 58, 0)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(212, 160, 58, 0.7)); }
+    }
+    .map-pin-active {
+      animation: pinPulse 1.8s ease-in-out infinite;
+    }
+
+    /* 隱藏橫向捲軸（用於手機課表 tab） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-burgundy">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-50 bg-parchment/95 backdrop-blur-md border-b border-gold/30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo & 校名 -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-2xl bg-burgundy text-gold-light flex items-center justify-center shadow-md border border-gold/50 group-hover:scale-105 transition-transform">
+            <!-- 魔法盾徽 SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l8 3v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V5l8-3z"/>
+              <path d="M12 7v10"/>
+              <path d="M8.5 11.5L12 8l3.5 3.5"/>
+              <circle cx="12" cy="14.5" r="1.3" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-serif font-bold text-base sm:text-lg text-burgundy tracking-wide">
+              哈利波特魔法學院
+            </div>
+            <div class="text-xs font-medium text-sage tracking-widest">
+              警大分部 · 龜山大岡
+            </div>
+          </div>
+        </a>
+
+        <!-- 桌機導覽連結 -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="#campus" class="px-3 py-2 rounded-xl text-sm font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy transition">學院環境</a>
+          <a href="#departments" class="px-3 py-2 rounded-xl text-sm font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy transition">科系介紹</a>
+          <a href="#sorting" class="px-3 py-2 rounded-xl text-sm font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy transition">分類帽儀式</a>
+          <a href="#schedule" class="px-3 py-2 rounded-xl text-sm font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy transition">課程安排</a>
+          <a href="#food" class="px-3 py-2 rounded-xl text-sm font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy transition">魔法美食</a>
+          <a href="#map" class="px-3 py-2 rounded-xl text-sm font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy transition">地圖導覽</a>
+          <a href="#contact" class="ml-2 px-4 py-2 rounded-full text-sm font-bold bg-burgundy text-parchment hover:bg-burgundy-light shadow-sm transition">聯絡我們</a>
+        </nav>
+
+        <!-- 手機版漢堡選單按鈕 -->
+        <button id="mobileMenuBtn" aria-label="開啟選單" class="lg:hidden p-2.5 rounded-xl text-burgundy hover:bg-burgundy/10 transition">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版展開選單 -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-parchment border-t border-gold/25 shadow-lg">
+      <div class="px-4 py-3 space-y-1">
+        <a href="#campus" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy">🏰 學院環境</a>
+        <a href="#departments" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy">📜 科系介紹</a>
+        <a href="#sorting" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy">🎩 分類帽儀式</a>
+        <a href="#schedule" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy">🗓️ 課程安排</a>
+        <a href="#food" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy">🍺 魔法美食</a>
+        <a href="#map" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-burgundy/10 hover:text-burgundy">🗺️ 地圖導覽</a>
+        <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold text-center bg-burgundy text-parchment mt-2">🦉 聯絡我們</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Hero 主視覺區塊 ==================== -->
+  <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-burgundy via-[#4e1821] to-[#2c3f34] text-parchment">
+    <!-- 魔法星塵 / 螢火蟲容器 -->
+    <div id="sparkleContainer" class="absolute inset-0 pointer-events-none"></div>
+
+    <!-- 柔和金色裝飾光暈 -->
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold/15 blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sage-light/25 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-xs sm:text-sm font-medium mb-6">
+            <span>✨</span>
+            <span>桃園龜山大岡魔法分校 · 誠字當頭，正氣長存</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-wide mb-5">
+            哈利波特魔法學院<br />
+            <span class="text-gold-light">警大分部</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-parchment/90 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+            當古老溫暖的魔法遇上守護正義的警政精神，這裡是全台灣最親切的奇幻學府。無論你是麻瓜出身還是魔法世家，戴上分類帽，一起在龜山霧氣繚繞的鐘樓下，學習如何用溫柔與勇氣守護世界。
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#sorting" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gold text-burgundy font-bold text-base shadow-lg hover:bg-gold-light hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+              <span>🎩</span> 前往分類帽儀式
+            </a>
+            <a href="#map" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-parchment/15 border border-parchment/40 text-parchment font-bold text-base hover:bg-parchment/25 transition flex items-center justify-center gap-2">
+              <span>🗺️</span> 探索學院地圖
+            </a>
+          </div>
+
+          <!-- 溫暖小數據 -->
+          <div class="mt-10 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-8 border-t border-gold/25">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-light">4 大</div>
+              <div class="text-xs sm:text-sm text-parchment/80 mt-0.5">特色魔法警政系</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-light">9¾</div>
+              <div class="text-xs sm:text-sm text-parchment/80 mt-0.5">龜山專屬月台</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-light">24hr</div>
+              <div class="text-xs sm:text-sm text-parchment/80 mt-0.5">貓頭鷹溫暖守候</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側奇幻插畫卡片 -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm bg-parchment/10 backdrop-blur-md border border-gold/40 rounded-3xl p-7 text-center shadow-2xl">
+            <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-gradient-to-br from-gold-light to-gold flex items-center justify-center text-5xl shadow-lg border-4 border-parchment/40">
+              🦉
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-gold-light mb-2">新學期錄取通知</h2>
+            <p class="text-sm text-parchment/85 leading-relaxed mb-5">
+              親愛的未來正氣師與守護者：<br />
+              您的入學信件已由大岡白貓頭鷹寄出。請攜帶魔杖、正義感與一顆溫暖的心，準時於誠園集合報到！
+            </p>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-sage/70 border border-gold/30 text-xs text-parchment">
+              <span>📍</span> 龜山區大岡村樹人路56號之 9¾
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部波浪分隔線 -->
+    <div class="w-full overflow-hidden leading-none">
+      <svg class="relative block w-full h-10 sm:h-14" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C200,120 400,0 600,60 C800,120 1000,10 1200,60 L1200,120 L0,120 Z" fill="#fdf8ee"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== 學院環境 ==================== -->
+  <section id="campus" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-sage/10 text-sage font-bold text-xs tracking-widest mb-3">
+        CAMPUS ENVIRONMENT
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mb-4">
+        溫暖奇幻的學院環境
+      </h2>
+      <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+        將龜山大岡的靜謐綠意與霍格華茲的經典建築溫柔融合，每一個轉角都藏著魔法驚喜與滿滿人情味。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <!-- 地點卡片 1 -->
+      <article class="bg-white/80 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-2xl bg-burgundy/10 text-burgundy flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🕰️</div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-serif text-xl font-bold text-burgundy">大岡魔法鐘樓</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-parchment-dark text-ink-soft font-medium">地標建築</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed">
+          每逢整點會敲響溫暖鐘聲，提醒大家下課與執勤換班；起霧的清晨，鐘頂的金色貓頭鷹雕像還會對路過的同學眨眼問好。
+        </p>
+      </article>
+
+      <!-- 地點卡片 2 -->
+      <article class="bg-white/80 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-2xl bg-sage/10 text-sage flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">📚</div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-serif text-xl font-bold text-burgundy">巫師鑑識圖書館</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-parchment-dark text-ink-soft font-medium">靜謐研習</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed">
+          收藏歷代魔法法典與麻瓜犯罪心理學，書架會自動滑到你身邊。貼心提醒：禁止大聲喧嘩，否則《怪獸與牠們的刑法》會輕咬你的手指。
+        </p>
+      </article>
+
+      <!-- 地點卡片 3 -->
+      <article class="bg-white/80 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-2xl bg-gold/15 text-gold flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🧹</div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-serif text-xl font-bold text-burgundy">飛天掃帚訓練場</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-parchment-dark text-ink-soft font-medium">戶外操場</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed">
+          寬闊的翠綠草坪，日常進行低空飛行安全、空中追逐與編隊練習，週末更是院際魁地奇友誼賽與大家席地野餐的最愛場地。
+        </p>
+      </article>
+
+      <!-- 地點卡片 4 -->
+      <article class="bg-white/80 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-2xl bg-burgundy/10 text-burgundy flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🛡️</div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-serif text-xl font-bold text-burgundy">魔法防身術靶場</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-parchment-dark text-ink-soft font-medium">實戰訓練</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed">
+          配備自動修復的訓練木人與安全護盾結界，供學生練習「去去武器走」與「疾疾護法現身」，現場有溫柔的助教隨時提供治療糖果。
+        </p>
+      </article>
+
+      <!-- 地點卡片 5 -->
+      <article class="bg-white/80 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-2xl bg-sage/10 text-sage flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🦉</div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-serif text-xl font-bold text-burgundy">貓頭鷹警務通訊塔</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-parchment-dark text-ink-soft font-medium">聯絡中樞</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed">
+          駐守著數十隻訓練有素的報信貓頭鷹與飛路粉壁爐，無論是全國警務協查還是寄給家人的平安家書，都能在溫暖的木屋內快速送達。
+        </p>
+      </article>
+
+      <!-- 地點卡片 6 -->
+      <article class="bg-white/80 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-2xl bg-gold/15 text-gold flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🚂</div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-serif text-xl font-bold text-burgundy">九又四分之三月台龜山分站</h3>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-parchment-dark text-ink-soft font-medium">神秘入口</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed">
+          藏在樹人路紅磚牆與梧桐樹影之間，只要帶著笑容小跑步穿過，就能搭上開往本部的蒸汽特快車，沿途還供應免費的熱可可喔！
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 四大科系介紹 ==================== -->
+  <section id="departments" class="py-16 sm:py-24 bg-parchment-dark/70 border-y border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-burgundy/10 text-burgundy font-bold text-xs tracking-widest mb-3">
+          OUR DEPARTMENTS
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mb-4">
+          四大特色魔法科系
+        </h2>
+        <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+          每個科系都有獨特的院徽、溫暖的學長姐傳統，以及專為守護社會和平打造的魔法課程。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- 科系 1 -->
+        <div class="bg-parchment rounded-3xl p-7 border-2 border-[#8a2d36]/25 shadow-sm hover:shadow-lg transition">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-16 h-16 rounded-2xl bg-[#8a2d36] text-gold-light flex items-center justify-center text-3xl shadow-md">
+              🔍
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-serif text-2xl font-bold text-[#6e1d26]">魔法刑事偵查系</h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#8a2d36]/10 text-[#6e1d26] font-bold">紅金徽章</span>
+              </div>
+              <p class="text-sm font-bold text-gold mb-2">系訓：「抽絲剝繭，讓真相在星光下顯形」</p>
+              <p class="text-sm text-ink-soft leading-relaxed mb-3">
+                擅長運用邏輯推理、破心術與偵查咒語，破解任何離奇的失竊與魔法案件。這裡聚集了觀察力最敏銳、也最熱心助人的小偵探。
+              </p>
+              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#6e1d26] bg-[#8a2d36]/10 px-3 py-1 rounded-full">
+                ✨ 核心特質：洞察、勇氣、同理心
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 科系 2 -->
+        <div class="bg-parchment rounded-3xl p-7 border-2 border-sage/30 shadow-sm hover:shadow-lg transition">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-16 h-16 rounded-2xl bg-sage text-gold-light flex items-center justify-center text-3xl shadow-md">
+              🛡️
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-serif text-2xl font-bold text-sage">黑魔法防禦與特勤系</h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-sage/10 text-sage font-bold">翠銀徽章</span>
+              </div>
+              <p class="text-sm font-bold text-gold mb-2">系訓：「以盾守望，溫柔化解每一次危機」</p>
+              <p class="text-sm text-ink-soft leading-relaxed mb-3">
+                專精於防護結界、緊急應變與護法咒語訓練，培養沉著冷靜且樂於保護弱小的特勤守護者。在第一線，我們用堅定的力量守住每一盞燈火。
+              </p>
+              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-sage bg-sage/10 px-3 py-1 rounded-full">
+                ✨ 核心特質：沉著、守護、團隊精神
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 科系 3 -->
+        <div class="bg-parchment rounded-3xl p-7 border-2 border-gold/40 shadow-sm hover:shadow-lg transition">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-16 h-16 rounded-2xl bg-gold text-burgundy flex items-center justify-center text-3xl shadow-md">
+              ⚗️
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-serif text-2xl font-bold text-burgundy">魔藥鑑識與法醫學系</h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-gold/20 text-burgundy font-bold">金珀徽章</span>
+              </div>
+              <p class="text-sm font-bold text-gold mb-2">系訓：「一滴微證，也能寫下最誠實的答案」</p>
+              <p class="text-sm text-ink-soft leading-relaxed mb-3">
+                結合魔藥學、跡證分析與細膩的科學精神，透過坩堝與顯微咒還原現場真相。下課後大家最喜歡順便調配一杯暖胃的蜂蜜生薑茶。
+              </p>
+              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-burgundy bg-gold/20 px-3 py-1 rounded-full">
+                ✨ 核心特質：細心、理性、求真
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 科系 4 -->
+        <div class="bg-parchment rounded-3xl p-7 border-2 border-[#3b526b]/30 shadow-sm hover:shadow-lg transition">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-16 h-16 rounded-2xl bg-[#3b526b] text-gold-light flex items-center justify-center text-3xl shadow-md">
+              ⚖️
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-serif text-2xl font-bold text-[#2b3f54]">魔法行政與交通飛行系</h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#3b526b]/10 text-[#2b3f54] font-bold">藍銅徽章</span>
+              </div>
+              <p class="text-sm font-bold text-gold mb-2">系訓：「秩序如風，讓每趟飛行都平安歸來」</p>
+              <p class="text-sm text-ink-soft leading-relaxed mb-3">
+                負責制定魔法法規、維護飛天掃帚空中交通秩序與跨界協調。我們相信最好的魔法管理，是讓每個人都能安心快樂地生活。
+              </p>
+              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#2b3f54] bg-[#3b526b]/10 px-3 py-1 rounded-full">
+                ✨ 核心特質：公正、溝通、條理
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 分類帽分系儀式 ==================== -->
+  <section id="sorting" class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10 sm:mb-12">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 text-burgundy font-bold text-xs tracking-widest mb-3">
+        SORTING CEREMONY
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mb-4">
+        分類帽分系儀式
+      </h2>
+      <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+        深呼吸，放鬆心情！回答三個溫暖的小問題，讓警大分部的分類帽為你尋找最契合的魔法科系。
+      </p>
+    </div>
+
+    <div class="bg-white/90 rounded-3xl p-6 sm:p-10 border-2 border-gold/40 shadow-xl relative overflow-hidden">
+      <!-- 分類帽頂部圖示 -->
+      <div class="text-center mb-6">
+        <div id="hatIcon" class="inline-flex w-20 h-20 rounded-full bg-parchment-dark border-2 border-gold/50 items-center justify-center text-5xl shadow-inner">
+          🎩
+        </div>
+      </div>
+
+      <!-- 測驗表單區 -->
+      <div id="quizContainer">
+        <!-- 進度提示 -->
+        <div class="flex items-center justify-between text-xs font-bold text-ink-soft mb-2">
+          <span id="quizProgressText">問題 1 / 3</span>
+          <span id="quizProgressPct">33%</span>
+        </div>
+        <div class="w-full h-2 bg-parchment-dark rounded-full overflow-hidden mb-7">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-burgundy to-gold transition-all duration-300" style="width: 33%"></div>
+        </div>
+
+        <h3 id="questionTitle" class="font-serif text-xl sm:text-2xl font-bold text-burgundy text-center mb-6">
+          載入中...
+        </h3>
+
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 思考動畫區 -->
+      <div id="thinkingContainer" class="hidden text-center py-8">
+        <p class="font-serif text-xl sm:text-2xl font-bold text-burgundy mb-2">
+          「嗯⋯⋯讓我想想⋯⋯」
+        </p>
+        <p class="text-sm text-ink-soft">
+          分類帽正在感受你內心的勇氣、智慧與溫柔⋯⋯
+        </p>
+      </div>
+
+      <!-- 分系結果區 -->
+      <div id="resultContainer" class="hidden text-center animate-fade-up">
+        <p class="text-sm font-bold text-gold tracking-widest mb-2">恭喜你！分類帽的決定是——</p>
+        <div id="resultBadge" class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl text-parchment font-serif text-2xl sm:text-3xl font-bold shadow-md mb-4">
+          <span id="resultEmoji">🔍</span>
+          <span id="resultDept">魔法刑事偵查系</span>
+        </div>
+        <p id="resultDesc" class="text-ink-soft leading-relaxed max-w-xl mx-auto mb-6"></p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#schedule" class="w-full sm:w-auto px-6 py-3 rounded-full bg-burgundy text-parchment font-bold text-sm hover:bg-burgundy-light transition">
+            查看本系課程表
+          </a>
+          <button id="retryQuizBtn" class="w-full sm:w-auto px-6 py-3 rounded-full bg-parchment-dark text-burgundy font-bold text-sm border border-gold/40 hover:bg-gold/20 transition">
+            再戴一次分類帽
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 各系課程安排 ==================== -->
+  <section id="schedule" class="py-16 sm:py-24 bg-parchment-dark/70 border-y border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sage/10 text-sage font-bold text-xs tracking-widest mb-3">
+          COURSE SCHEDULE
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mb-4">
+          各科系課程安排
+        </h2>
+        <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+          點選下方科系頁籤，看看每週一到週五有哪些精彩又實用的魔法必修課。
+        </p>
+      </div>
+
+      <!-- 頁籤切換列 -->
+      <div class="flex overflow-x-auto no-scrollbar gap-2 sm:justify-center pb-3 mb-8" id="scheduleTabs">
+        <button data-dept="detective" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold bg-burgundy text-parchment shadow-sm transition">
+          🔍 刑事偵查系
+        </button>
+        <button data-dept="defense" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-ink hover:bg-burgundy/10 border border-gold/30 transition">
+          🛡️ 黑魔法防禦系
+        </button>
+        <button data-dept="forensics" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-ink hover:bg-burgundy/10 border border-gold/30 transition">
+          ⚗️ 魔藥鑑識系
+        </button>
+        <button data-dept="traffic" class="dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-ink hover:bg-burgundy/10 border border-gold/30 transition">
+          ⚖️ 行政與交通系
+        </button>
+      </div>
+
+      <!-- 課表卡片容器 -->
+      <div id="scheduleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 魔法美食 ==================== -->
+  <section id="food" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 text-burgundy font-bold text-xs tracking-widest mb-3">
+        MAGICAL DINING
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mb-4">
+        警大魔法餐廳菜單
+      </h2>
+      <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+        早操與練完咒語後，當然要來一份熱騰騰又療癒的魔法料理，補充滿滿的正氣與元氣！
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="bg-white/85 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🍺</div>
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h3 class="font-serif text-lg font-bold text-burgundy">龜山奶油啤酒</h3>
+          <span class="text-xs font-bold text-gold bg-gold/15 px-2 py-0.5 rounded-full">無酒精</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed mb-3">
+          綿密焦糖奶蓋搭配微甜氣泡，冬季還有限定熱飲版，暖手又暖心。
+        </p>
+        <div class="text-sm font-bold text-sage">65 金幣（學生價）</div>
+      </article>
+
+      <article class="bg-white/85 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🥧</div>
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h3 class="font-serif text-lg font-bold text-burgundy">金探子南瓜派</h3>
+          <span class="text-xs font-bold text-burgundy bg-burgundy/10 px-2 py-0.5 rounded-full">招牌</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed mb-3">
+          酥脆金黃派皮包裹香甜栗子南瓜泥，咬下去會發出輕脆幸福的聲響。
+        </p>
+        <div class="text-sm font-bold text-sage">55 金幣</div>
+      </article>
+
+      <article class="bg-white/85 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🍜</div>
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h3 class="font-serif text-lg font-bold text-burgundy">正氣師能量拉麵</h3>
+          <span class="text-xs font-bold text-sage bg-sage/10 px-2 py-0.5 rounded-full">飽足</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed mb-3">
+          慢火熬煮的暖心豚骨湯底加上溏心蛋，體能訓練完吃一碗立刻滿血復活。
+        </p>
+        <div class="text-sm font-bold text-sage">95 金幣</div>
+      </article>
+
+      <article class="bg-white/85 rounded-3xl p-6 border border-gold/30 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🍫</div>
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h3 class="font-serif text-lg font-bold text-burgundy">護法巧克力蛙</h3>
+          <span class="text-xs font-bold text-gold bg-gold/15 px-2 py-0.5 rounded-full">限量</span>
+        </div>
+        <p class="text-sm text-ink-soft leading-relaxed mb-3">
+          每一隻都附贈歷代傑出魔法警官閃卡，心情不好時吃一口據說特別靈驗。
+        </p>
+        <div class="text-sm font-bold text-sage">40 金幣</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 互動校園地圖導覽 ==================== -->
+  <section id="map" class="py-16 sm:py-24 bg-parchment-dark/70 border-y border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-burgundy/10 text-burgundy font-bold text-xs tracking-widest mb-3">
+          INTERACTIVE MAP
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mb-4">
+          學院地圖導覽
+        </h2>
+        <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+          點擊地圖上的金色圖釘，探索警大分部的每一個角落與秘密小故事。
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- SVG 互動地圖 -->
+        <div class="lg:col-span-7 bg-[#f2e4c6] rounded-3xl p-4 sm:p-6 border-2 border-gold/50 shadow-inner">
+          <svg viewBox="0 0 600 400" class="w-full h-auto rounded-2xl">
+            <!-- 羊皮紙底與綠地 -->
+            <rect width="600" height="400" rx="16" fill="#efe0bf" />
+            <ellipse cx="140" cy="280" rx="95" ry="60" fill="#cdd8b8" />
+            <ellipse cx="470" cy="110" rx="90" ry="55" fill="#cdd8b8" />
+            <!-- 步道 -->
+            <path d="M90 320 Q220 260 300 200 T500 100" fill="none" stroke="#d9c29c" stroke-width="14" stroke-linecap="round" />
+            <path d="M160 110 Q240 160 300 200 T430 300" fill="none" stroke="#d9c29c" stroke-width="12" stroke-linecap="round" />
+            <!-- 湖水 -->
+            <ellipse cx="450" cy="300" rx="65" ry="38" fill="#b7cfcf" stroke="#8fb0b0" stroke-width="2" />
+
+            <!-- 圖釘 1: 鐘樓 -->
+            <g class="map-pin cursor-pointer" data-place="clock">
+              <circle cx="300" cy="195" r="24" fill="#5c1e28" stroke="#f0c869" stroke-width="3" />
+              <text x="300" y="202" text-anchor="middle" font-size="20">🕰️</text>
+              <text x="300" y="236" text-anchor="middle" font-size="13" font-weight="bold" fill="#5c1e28">大岡鐘樓</text>
+            </g>
+
+            <!-- 圖釘 2: 圖書館 -->
+            <g class="map-pin cursor-pointer" data-place="library">
+              <circle cx="165" cy="115" r="22" fill="#2f4f3e" stroke="#f0c869" stroke-width="3" />
+              <text x="165" y="122" text-anchor="middle" font-size="18">📚</text>
+              <text x="165" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#2f4f3e">鑑識圖書館</text>
+            </g>
+
+            <!-- 圖釘 3: 飛天操場 -->
+            <g class="map-pin cursor-pointer" data-place="field">
+              <circle cx="135" cy="285" r="22" fill="#d4a03a" stroke="#fff6d6" stroke-width="3" />
+              <text x="135" y="292" text-anchor="middle" font-size="18">🧹</text>
+              <text x="135" y="324" text-anchor="middle" font-size="13" font-weight="bold" fill="#5c1e28">飛天訓練場</text>
+            </g>
+
+            <!-- 圖釘 4: 餐廳 -->
+            <g class="map-pin cursor-pointer" data-place="dining">
+              <circle cx="470" cy="110" r="22" fill="#7a2c38" stroke="#f0c869" stroke-width="3" />
+              <text x="470" y="117" text-anchor="middle" font-size="18">🍺</text>
+              <text x="470" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#5c1e28">魔法餐廳</text>
+            </g>
+
+            <!-- 圖釘 5: 貓頭鷹塔 -->
+            <g class="map-pin cursor-pointer" data-place="owl">
+              <circle cx="445" cy="295" r="22" fill="#3b526b" stroke="#f0c869" stroke-width="3" />
+              <text x="445" y="302" text-anchor="middle" font-size="18">🦉</text>
+              <text x="445" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#2b3f54">貓頭鷹塔</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 地點詳細資訊卡 -->
+        <div class="lg:col-span-5">
+          <div id="mapInfoCard" class="bg-white/90 rounded-3xl p-7 border-2 border-gold/40 shadow-lg">
+            <div class="flex items-center gap-4 mb-4">
+              <div id="mapInfoIcon" class="w-16 h-16 rounded-2xl bg-burgundy text-gold-light flex items-center justify-center text-3xl shadow-md">
+                🕰️
+              </div>
+              <div>
+                <div id="mapInfoTag" class="text-xs font-bold text-gold tracking-widest mb-1">學院中心地標</div>
+                <h3 id="mapInfoTitle" class="font-serif text-2xl font-bold text-burgundy">大岡魔法鐘樓</h3>
+              </div>
+            </div>
+            <p id="mapInfoDesc" class="text-ink-soft leading-relaxed mb-5">
+              佇立於誠園中央的溫暖紅磚鐘樓，每逢整點會敲響悠揚鐘聲。起霧的清晨，可以在鐘樓下遇見帶著熱可可趕早課的同學們。
+            </p>
+            <div class="bg-parchment-dark/80 rounded-2xl p-4 border border-gold/25">
+              <div class="text-xs font-bold text-sage mb-1">💡 學長姐小提醒</div>
+              <p id="mapInfoTip" class="text-sm text-ink">
+                想拍到最美的夕陽，建議傍晚 5 點坐在鐘樓東側的長椅上。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 頁尾聯絡方式與社群連結 ==================== -->
+  <footer id="contact" class="bg-gradient-to-br from-burgundy via-[#47161e] to-[#26382d] text-parchment pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-gold/25">
+        <!-- 品牌簡介 -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-gold/20 border border-gold/40 flex items-center justify-center text-2xl">
+              🦉
+            </div>
+            <div>
+              <div class="font-serif text-xl font-bold text-gold-light">哈利波特魔法學院</div>
+              <div class="text-xs text-parchment/80 tracking-widest">警大分部 · 龜山大岡</div>
+            </div>
+          </div>
+          <p class="text-sm text-parchment/80 leading-relaxed">
+            以溫暖與勇氣為底蘊，結合奇幻魔法與守護社會的精神。願每一位來到這裡的你，都能找到屬於自己的護法與夥伴。
+          </p>
+        </div>
+
+        <!-- 聯絡方式 -->
+        <div>
+          <h3 class="font-serif text-lg font-bold text-gold-light mb-4">聯絡我們</h3>
+          <ul class="space-y-3 text-sm text-parchment/85">
+            <li class="flex items-start gap-2.5">
+              <span>📍</span>
+              <span>桃園市龜山區大岡村樹人路 56 號之 9¾</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span>📞</span>
+              <span>(03) 328-9¾-00（貓頭鷹總機 24hr）</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span>✉️</span>
+              <span>owl-post@hp-cpu.magic.tw</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 社群連結 -->
+        <div>
+          <h3 class="font-serif text-lg font-bold text-gold-light mb-4">追蹤學院動態</h3>
+          <div class="flex flex-wrap gap-3">
+            <a href="#contact" class="px-4 py-2.5 rounded-2xl bg-parchment/10 hover:bg-gold hover:text-burgundy border border-gold/30 text-sm font-medium transition">
+              📘 Facebook 社團
+            </a>
+            <a href="#contact" class="px-4 py-2.5 rounded-2xl bg-parchment/10 hover:bg-gold hover:text-burgundy border border-gold/30 text-sm font-medium transition">
+              📸 Instagram 魔法日常
+            </a>
+            <a href="#contact" class="px-4 py-2.5 rounded-2xl bg-parchment/10 hover:bg-gold hover:text-burgundy border border-gold/30 text-sm font-medium transition">
+              ▶️ YouTube 咒語頻道
+            </a>
+            <a href="#contact" class="px-4 py-2.5 rounded-2xl bg-parchment/10 hover:bg-gold hover:text-burgundy border border-gold/30 text-sm font-medium transition">
+              💬 LINE 貓頭鷹快報
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-parchment/60">
+        © 2026 哈利波特魔法學院警大分部｜本網站為奇幻創意概念設計，祝你擁有溫暖的一天 ✨
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 互動 JavaScript ==================== -->
+  <script>
+    // 1. 手機版選單開關
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Hero 星塵粒子生成
+    const sparkleContainer = document.getElementById('sparkleContainer');
+    for (let i = 0; i < 22; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'sparkle';
+      const size = Math.random() * 6 + 3;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.top = `${Math.random() * 100}%`;
+      dot.style.setProperty('--duration', `${Math.random() * 5 + 4}s`);
+      dot.style.setProperty('--delay', `${Math.random() * 4}s`);
+      sparkleContainer.appendChild(dot);
+    }
+
+    // 3. 分類帽分系測驗邏輯
+    const questions = [
+      {
+        title: '放學後在鐘樓旁撿到一封沒寫收件人的發光信件，你會先怎麼做？',
+        options: [
+          { text: '🔍 觀察信封折痕與墨水，推敲寄件人是誰', dept: 'detective' },
+          { text: '🛡️ 先施一個簡易防護咒，確認沒有黑魔法危險', dept: 'defense' },
+          { text: '⚗️ 聞聞信上的微香，分辨是不是特殊魔藥紙張', dept: 'forensics' },
+          { text: '⚖️ 依遺失物規定登記並送到貓頭鷹通訊塔公告', dept: 'traffic' },
+        ],
+      },
+      {
+        title: '週末學院舉辦園遊會，你最想負責哪一個攤位？',
+        options: [
+          { text: '🔍 密室解謎與尋寶偵探屋', dept: 'detective' },
+          { text: '🛡️ 飛天掃帚防身體驗營', dept: 'defense' },
+          { text: '⚗️ 暖心熱飲與蜂蜜魔藥特調吧', dept: 'forensics' },
+          { text: '⚖️ 活動動線規劃與飛路粉交通指揮', dept: 'traffic' },
+        ],
+      },
+      {
+        title: '你覺得一位最棒的魔法守護者，最不可或缺的特質是？',
+        options: [
+          { text: '🔍 看穿表象、直指真相的洞察力', dept: 'detective' },
+          { text: '🛡️ 隨時站在最前線保護夥伴的勇氣', dept: 'defense' },
+          { text: '⚗️ 不放過任何微小線索的細心與耐心', dept: 'forensics' },
+          { text: '⚖️ 公平公正、讓大家都能安心的條理感', dept: 'traffic' },
+        ],
+      },
+    ];
+
+    const deptResults = {
+      detective: {
+        name: '魔法刑事偵查系',
+        emoji: '🔍',
+        bg: 'bg-[#8a2d36]',
+        desc: '你擁有敏銳的觀察力與溫暖的同理心，總能在紛雜線索中看見事情的真相。誠園的紅金徽章為你閃耀！',
+      },
+      defense: {
+        name: '黑魔法防禦與特勤系',
+        emoji: '🛡️',
+        bg: 'bg-sage',
+        desc: '你有著沉著冷靜的守護精神，是朋友最安心的靠山。歡迎加入翠銀徽章的行列，一起用勇氣點亮黑夜！',
+      },
+      forensics: {
+        name: '魔藥鑑識與法醫學系',
+        emoji: '⚗️',
+        bg: 'bg-gold text-burgundy',
+        desc: '你細心、理性且充滿好奇心，任何微小的細節都逃不過你的眼睛。金珀徽章的實驗室永遠為你留著一盞暖燈！',
+      },
+      traffic: {
+        name: '魔法行政與交通飛行系',
+        emoji: '⚖️',
+        bg: 'bg-[#3b526b]',
+        desc: '你天生具備出色的條理與溝通力，能讓混亂瞬間回到溫柔的秩序。藍銅徽章期待你帶領大家平安起飛！',
+      },
+    };
+
+    let currentQ = 0;
+    let scores = { detective: 0, defense: 0, forensics: 0, traffic: 0 };
+
+    const quizContainer = document.getElementById('quizContainer');
+    const thinkingContainer = document.getElementById('thinkingContainer');
+    const resultContainer = document.getElementById('resultContainer');
+    const hatIcon = document.getElementById('hatIcon');
+
+    function renderQuestion() {
+      const q = questions[currentQ];
+      const pct = Math.round(((currentQ + 1) / questions.length) * 100);
+      document.getElementById('quizProgressText').textContent = `問題 ${currentQ + 1} / ${questions.length}`;
+      document.getElementById('quizProgressPct').textContent = `${pct}%`;
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+      document.getElementById('questionTitle').textContent = q.title;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = 'text-left p-4 rounded-2xl bg-parchment border border-gold/35 hover:border-burgundy hover:bg-burgundy/5 hover:-translate-y-0.5 transition text-sm sm:text-base font-medium text-ink shadow-sm';
+        btn.textContent = opt.text;
+        btn.addEventListener('click', () => {
+          scores[opt.dept]++;
+          if (currentQ < questions.length - 1) {
+            currentQ++;
+            renderQuestion();
+          } else {
+            showSortingResult();
+          }
+        });
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function showSortingResult() {
+      quizContainer.classList.add('hidden');
+      thinkingContainer.classList.remove('hidden');
+      hatIcon.classList.add('animate-hat');
+
+      setTimeout(() => {
+        hatIcon.classList.remove('animate-hat');
+        thinkingContainer.classList.add('hidden');
+
+        const winnerKey = Object.keys(scores).reduce((a, b) => (scores[a] >= scores[b] ? a : b));
+        const res = deptResults[winnerKey];
+
+        const badge = document.getElementById('resultBadge');
+        badge.className = `inline-flex items-center gap-3 px-6 py-3 rounded-2xl font-serif text-2xl sm:text-3xl font-bold shadow-md mb-4 ${res.bg} ${winnerKey === 'forensics' ? 'text-burgundy' : 'text-parchment'}`;
+        document.getElementById('resultEmoji').textContent = res.emoji;
+        document.getElementById('resultDept').textContent = res.name;
+        document.getElementById('resultDesc').textContent = res.desc;
+
+        resultContainer.classList.remove('hidden');
+      }, 1500);
+    }
+
+    document.getElementById('retryQuizBtn').addEventListener('click', () => {
+      currentQ = 0;
+      scores = { detective: 0, defense: 0, forensics: 0, traffic: 0 };
+      resultContainer.classList.add('hidden');
+      quizContainer.classList.remove('hidden');
+      renderQuestion();
+    });
+
+    renderQuestion();
+
+    // 4. 各系課程表切換
+    const schedules = {
+      detective: [
+        { day: '週一 09:00', name: '魔法刑法與正義導論', room: '誠園 201 教室', note: '從麻瓜與巫師的共同價值開始' },
+        { day: '週三 14:00', name: '痕跡顯形與推理實務', room: '巫師鑑識圖書館', note: '分組破解模擬校園失竊案' },
+        { day: '週五 10:00', name: '同理心偵訊與溝通學', room: '鐘樓三樓討論室', note: '練習用溫柔堅定的對話還原真相' },
+      ],
+      defense: [
+        { day: '週二 08:30', name: '護法咒與正向能量學', room: '魔法防身術靶場', note: '回想最快樂的記憶，召喚守護光輝' },
+        { day: '週四 13:30', name: '團隊防護結界演練', room: '飛天掃帚訓練場', note: '實戰配合與緊急救援技巧' },
+        { day: '週五 15:00', name: '防禦體能與暖身瑜珈', room: '大岡綜合體育館', note: '練完順道去喝奶油啤酒' },
+      ],
+      forensics: [
+        { day: '週一 13:30', name: '基礎魔藥配方與鑑識', room: '地下一樓溫馨坩堝室', note: '學習安全分辨常見植物精華' },
+        { day: '週三 09:00', name: '顯微咒與微證分析', room: '法醫魔法實驗室', note: '細心觀察每一粒發光的塵埃' },
+        { day: '週四 15:30', name: '舒壓花草茶調配選修', room: '溫室花園', note: '期中期末考前的救星課程' },
+      ],
+      traffic: [
+        { day: '週二 10:00', name: '飛天掃帚空中交通法規', room: '誠園 105 階梯教室', note: '龜山空域飛行安全必讀' },
+        { day: '週三 16:00', name: '飛路粉與傳送點管理', room: '貓頭鷹警務通訊塔', note: '跨校區聯絡與緊急調度實習' },
+        { day: '週五 09:00', name: '跨界行政與社區服務', room: '大岡分校會議廳', note: '傾聽每一位居民的魔法需求' },
+      ],
+    };
+
+    const scheduleGrid = document.getElementById('scheduleGrid');
+
+    function renderSchedule(deptKey) {
+      scheduleGrid.innerHTML = '';
+      schedules[deptKey].forEach((c) => {
+        const card = document.createElement('div');
+        card.className = 'bg-parchment rounded-3xl p-6 border border-gold/35 shadow-sm animate-fade-up';
+        card.innerHTML = `
+          <div class="inline-block text-xs font-bold text-burgundy bg-gold/20 px-3 py-1 rounded-full mb-3">${c.day}</div>
+          <h3 class="font-serif text-xl font-bold text-burgundy mb-2">${c.name}</h3>
+          <p class="text-sm text-sage font-medium mb-2">📍 ${c.room}</p>
+          <p class="text-sm text-ink-soft leading-relaxed">${c.note}</p>
+        `;
+        scheduleGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.dept-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.dept-tab').forEach((t) => {
+          t.className = 'dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-ink hover:bg-burgundy/10 border border-gold/30 transition';
+        });
+        tab.className = 'dept-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold bg-burgundy text-parchment shadow-sm transition';
+        renderSchedule(tab.dataset.dept);
+      });
+    });
+
+    renderSchedule('detective');
+
+    // 5. 互動地圖點擊切換資訊
+    const mapPlaces = {
+      clock: {
+        icon: '🕰️',
+        tag: '學院中心地標',
+        title: '大岡魔法鐘樓',
+        desc: '佇立於誠園中央的溫暖紅磚鐘樓，每逢整點會敲響悠揚鐘聲。起霧的清晨，可以在鐘樓下遇見帶著熱可可趕早課的同學們。',
+        tip: '想拍到最美的夕陽，建議傍晚 5 點坐在鐘樓東側的長椅上。',
+      },
+      library: {
+        icon: '📚',
+        tag: '靜謐研習區',
+        title: '巫師鑑識圖書館',
+        desc: '收藏歷代魔法法典與麻瓜犯罪心理學，書架會自動滑到你身邊，讓找資料變得像尋寶一樣愉快。',
+        tip: '期末考週會提供免費的薄荷舒緩茶，記得帶自己的馬克杯喔！',
+      },
+      field: {
+        icon: '🧹',
+        tag: '戶外活力區',
+        title: '飛天掃帚訓練場',
+        desc: '寬闊的翠綠草坪，日常進行低空飛行安全與編隊練習，週末更是院際魁地奇友誼賽與野餐的好地方。',
+        tip: '起飛前先檢查掃帚握柄是否順手，微風徐徐的下午最適合練飛。',
+      },
+      dining: {
+        icon: '🍺',
+        tag: '溫暖補給站',
+        title: '警大魔法餐廳',
+        desc: '從早晨的熱騰騰南瓜派到晚間的正氣師拉麵，這裡永遠飄著令人放鬆的奶油啤酒與肉桂香氣。',
+        tip: '每週五傍晚會有現烤的肉桂捲出爐，太晚去可是會被搶光的！',
+      },
+      owl: {
+        icon: '🦉',
+        tag: '聯絡中樞',
+        title: '貓頭鷹警務通訊塔',
+        desc: '駐守著數十隻訓練有素的報信貓頭鷹與飛路粉壁爐，是寄送平安家書與跨區協查最可靠的小木屋。',
+        tip: '送出信件前可以請貓頭鷹吃一塊小堅果，牠們會飛得更開心喔。',
+      },
+    };
+
+    document.querySelectorAll('.map-pin').forEach((pin) => {
+      pin.addEventListener('click', () => {
+        const info = mapPlaces[pin.dataset.place];
+        document.getElementById('mapInfoIcon').textContent = info.icon;
+        document.getElementById('mapInfoTag').textContent = info.tag;
+        document.getElementById('mapInfoTitle').textContent = info.title;
+        document.getElementById('mapInfoDesc').textContent = info.desc;
+        document.getElementById('mapInfoTip').textContent = info.tip;
+
+        document.querySelectorAll('.map-pin').forEach((p) => p.classList.remove('map-pin-active'));
+        pin.classList.add('map-pin-active');
+      });
+    });
+  </script>
+</body>
+</html>
